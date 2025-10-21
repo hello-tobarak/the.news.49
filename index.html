@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The News 49 Card</title>
+    <style>
+      :root {
+        --brand: #ffffff;
+        --ink: #ffffff;
+        --bg-color: #ec5528;
+        --promo-bg: #45f298;
+        --promo-text: #333333;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Noto Sans Bengali", Arial, sans-serif;
+        background: #9B2226;
+        color: var(--ink);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        min-height: 100vh;
+        padding: 24px;
+      }
+
+      /* CARD */
+      .news-card {
+        width: 600px;
+        background: var(--bg-color);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        overflow: hidden;
+        text-align: center;
+        transition: background 0.3s ease;
+      }
+
+      .card-body {
+        width: 600px;
+        padding: 25px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        align-items: center;
+      }
+
+      .header {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo img {
+        width: 135px;
+        height: auto;
+        border-radius: 5px;
+      }
+
+      .date {
+        font-size: 14px;
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      .image-box {
+        width: 100%;
+        aspect-ratio: 5/3;
+        border: 2px solid var(--brand);
+        border-radius: 12px;
+        overflow: hidden;
+        background: #1b2a2c;
+      }
+
+      .image-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .headline {
+        font-size: 27px;
+        font-weight: 700;
+        color: var(--brand);
+        line-height: 1.4;
+        white-space: pre-line;
+        word-break: break-word;
+      }
+
+      .footer {
+        font-size: 20px;
+        color: var(--ink);
+        white-space: pre-line;
+        word-break: break-word;
+      }
+
+      /* Ad / Promo banner */
+      .promo-banner {
+        width: 100%;
+        display: block;
+      }
+
+      .promo-hidden {
+        display: none !important;
+      }
+
+      .promo-text {
+        background: var(--promo-bg);
+        color: var(--promo-text);
+        font-weight: 600;
+        text-align: center;
+        padding: 10px 16px;
+      }
+
+      .promo-image-wrap {
+        width: 100%;
+        background: #000;
+        overflow: hidden;
+      }
+
+      .promo-image {
+        width: 100%;
+        display: block;
+        max-height: 70px;
+        object-fit: cover;
+      }
+
+      .controls {
+        width: 100%;
+        max-width: 500px;
+        background: #BB3E03;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        backdrop-filter: blur(8px);
+      }
+
+      .controls label {
+        font-size: 13px;
+        color: #ffffff;
+      }
+
+      #adControls label {
+        padding: 10px 0;
+        display: block;
+      }
+
+      #promoToggle,
+      #useToday {
+        width: 15px;
+      }
+
+      .controls input,
+      .controls textarea,
+      .controls select {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: #0d1c1f;
+        color: #f9fafb;
+        outline: none;
+        font-size: 14px;
+      }
+
+      .controls textarea {
+        resize: vertical;
+        min-height: 60px;
+      }
+
+      .row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .row>* {
+        flex: 1 1 140px;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      #downloadCard {
+        padding: 10px;
+      }
+
+      @media (max-width: 600px) {
+
+        .news-card,
+        .controls {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- CARD -->
+    <div class="news-card" id="card">
+      <div class="card-body">
+        <div class="header">
+          <div class="logo">
+            <img id="logoImg" crossorigin="anonymous" src="https://cdn.shopify.com/s/files/1/0257/8150/2003/files/main-0-cropped.png" alt="Logo" />
+          </div>
+          <div class="date" id="dateOut">—</div>
+        </div>
+        <div class="image-box">
+          <img id="cardImg" crossorigin="anonymous" src="https://burst.shopifycdn.com/photos/person-fishing-on-the-beach-is-silhouetted-at-sunset.jpg?width=373&format=pjpg&exif=0&iptc=0" alt="News image" />
+        </div>
+        <div class="headline" id="headline"> আপনার প্রধান শিরোনাম অথবা হেডলাইন লিখুন এখানে </div>
+        <div class="footer" id="footerText">««« বিস্তারিত কমেন্টে »»»</div>
+      </div>
+      <div class="promo-banner promo-hidden" id="promoBanner">
+        <div id="promoTextBox" class="promo-text"> বিজ্ঞাপন দিন : ০১৯১৫২১৯৪৮০ (সাংবাদিক তবারক হোসেন) </div>
+        <div id="promoImageBox" class="promo-image-wrap hidden">
+          <img id="promoImg" class="promo-image" crossorigin="anonymous" src="https://cdn.shopify.com/s/files/1/0257/8150/2003/files/Screenshot_1.png?v=1760954142" alt="Ad banner" />
+        </div>
+      </div>
+    </div>
+    <!-- CONTROLS -->
+    <div class="controls">
+      <label>Headline</label>
+      <textarea id="headlineInput">
+আপনার প্রধান শিরোনাম অথবা হেডলাইন লিখুন এখানে</textarea>
+      <label>Comment Text</label>
+      <textarea id="footerInput">«« বিস্তারিত কমেন্টে »»</textarea>
+      <label>Select Date</label>
+      <div class="row">
+        <input id="dateInput" type="date" />
+        <label style="display:flex;align-items:center;gap:8px;">
+          <input id="useToday" type="checkbox" checked /> Use Today Date </label>
+      </div>
+      <label>Date Language</label>
+      <select id="dateLang">
+        <option value="bn" selected>বাংলা</option>
+        <option value="en">ইংরেজি</option>
+      </select>
+      <label>Image URL</label>
+      <input id="imgUrl" type="url" placeholder="https://example.com/your-image.jpg" />
+      <label>Or Image Upload</label>
+      <input id="imgFile" type="file" accept="image/*" />
+      <label>Card Background Color (HEX)</label>
+      <input id="bgColor" type="text" value="#EC5528" />
+      <label>
+        <input type="checkbox" id="promoToggle" /> Show Ad </label>
+      <div id="adControls" class="hidden">
+        <label>Ad Mode</label>
+        <select id="adMode">
+          <option value="image" selected>Image</option>
+          <option value="text">Text</option>
+        </select>
+        <div id="adTextFields" class="hidden">
+          <label>Ad Text</label>
+          <input id="promoTextInput" type="text" value="বিজ্ঞাপন দিন : ০১৯১৫২১৯৪৮০ (সাংবাদিক তবারক হোসেন)" />
+          <div class="row">
+            <div>
+              <label>Text Ad Background Color (HEX)</label>
+              <input id="promoBgInput" type="text" value="#45F298" />
+            </div>
+            <div>
+              <label>Banner Text Color (HEX)</label>
+              <input id="promoClrInput" type="text" value="#333333" />
+            </div>
+          </div>
+        </div>
+        <div id="adImageFields">
+          <label>Default Ad Banner URL</label>
+          <input id="promoImgUrl" type="url" value="https://cdn.shopify.com/s/files/1/0257/8150/2003/files/Screenshot_1.png?v=1760954142" />
+          <label>Or Ad Banner Upload</label>
+          <input id="promoImgFile" type="file" accept="image/*" />
+        </div>
+      </div>
+      <button id="downloadCard">Download Card</button>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+      const headlineEl = document.getElementById("headline");
+      const footerEl = document.getElementById("footerText");
+      const card = document.getElementById("card");
+      const logoImg = document.getElementById("logoImg");
+      const imgEl = document.getElementById("cardImg");
+      const headlineInput = document.getElementById("headlineInput");
+      const footerInput = document.getElementById("footerInput");
+      const dateOut = document.getElementById("dateOut");
+      const dateLang = document.getElementById("dateLang");
+      const dateInput = document.getElementById("dateInput");
+      const useToday = document.getElementById("useToday");
+      const imgUrl = document.getElementById("imgUrl");
+      const imgFile = document.getElementById("imgFile");
+      const bgColor = document.getElementById("bgColor");
+      const promoBanner = document.getElementById("promoBanner");
+      const promoToggle = document.getElementById("promoToggle");
+      const adControls = document.getElementById("adControls");
+      const adMode = document.getElementById("adMode");
+      const promoTextBox = document.getElementById("promoTextBox");
+      const promoImageBox = document.getElementById("promoImageBox");
+      const adTextFields = document.getElementById("adTextFields");
+      const adImageFields = document.getElementById("adImageFields");
+      const promoTextInput = document.getElementById("promoTextInput");
+      const promoBgInput = document.getElementById("promoBgInput");
+      const promoClrInput = document.getElementById("promoClrInput");
+      const promoImg = document.getElementById("promoImg");
+      const promoImgUrl = document.getElementById("promoImgUrl");
+      const promoImgFile = document.getElementById("promoImgFile");
+      const downloadBtn = document.getElementById("downloadCard");
+      const bnMonths = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
+      const bnDigits = {
+        0: "০",
+        1: "১",
+        2: "২",
+        3: "৩",
+        4: "৪",
+        5: "৫",
+        6: "৬",
+        7: "৭",
+        8: "৮",
+        9: "৯"
+      };
+      const toBnNum = (n) => n.toString().split("").map(ch => bnDigits[ch] ?? ch).join("");
+      const fmtEN = (d) => `${d.getDate()} ${d.toLocaleString("en-GB",{month:"long"})}, ${d.getFullYear()}`;
+      const fmtBN = (d) => `${toBnNum(d.getDate())} ${bnMonths[d.getMonth()]}, ${toBnNum(d.getFullYear())}`;
+      const getDate = () => {
+        if (useToday.checked || !dateInput.value) return new Date();
+        const d = new Date(dateInput.value);
+        return isNaN(d) ? new Date() : d;
+      };
+      const renderDate = () => {
+        const d = getDate();
+        dateOut.textContent = (dateLang.value === "bn") ? fmtBN(d) : fmtEN(d);
+      };
+      const isHex = (v) => /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v.trim());
+      renderDate();
+      dateLang.addEventListener("change", renderDate);
+      dateInput.addEventListener("input", renderDate);
+      useToday.addEventListener("change", () => {
+        dateInput.disabled = useToday.checked;
+        renderDate();
+      });
+      headlineInput.addEventListener("input", () => headlineEl.textContent = headlineInput.value);
+      footerInput.addEventListener("input", () => footerEl.textContent = footerInput.value);
+      imgUrl.addEventListener("input", () => {
+        const u = imgUrl.value.trim();
+        if (!u) return;
+        imgEl.crossOrigin = "anonymous";
+        imgEl.src = u;
+      });
+      imgFile.addEventListener("change", e => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = ev => imgEl.src = ev.target.result;
+        r.readAsDataURL(f);
+      });
+      bgColor.addEventListener("input", () => {
+        if (isHex(bgColor.value)) card.style.background = bgColor.value;
+      });
+
+      function setAdModeUI() {
+        const mode = adMode.value;
+        if (mode === "image") {
+          adImageFields.classList.remove("hidden");
+          adTextFields.classList.add("hidden");
+          promoTextBox.classList.add("hidden");
+          promoImageBox.classList.remove("hidden");
+        } else {
+          adTextFields.classList.remove("hidden");
+          adImageFields.classList.add("hidden");
+          promoTextBox.classList.remove("hidden");
+          promoImageBox.classList.add("hidden");
+        }
+      }
+      promoToggle.addEventListener("change", () => {
+        const on = promoToggle.checked;
+        promoBanner.classList.toggle("promo-hidden", !on);
+        adControls.classList.toggle("hidden", !on);
+      });
+      adMode.addEventListener("change", setAdModeUI);
+      promoTextInput.addEventListener("input", () => promoTextBox.textContent = promoTextInput.value);
+      promoBgInput.addEventListener("input", () => {
+        if (isHex(promoBgInput.value)) promoTextBox.style.background = promoBgInput.value;
+      });
+      promoClrInput.addEventListener("input", () => {
+        if (isHex(promoClrInput.value)) promoTextBox.style.color = promoClrInput.value;
+      });
+
+      function applyPromoImg(src) {
+        promoImg.crossOrigin = "anonymous";
+        promoImg.src = src;
+      }
+      promoImgUrl.addEventListener("input", () => {
+        const u = promoImgUrl.value.trim();
+        if (u) applyPromoImg(u);
+      });
+      promoImgFile.addEventListener("change", e => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = ev => applyPromoImg(ev.target.result);
+        r.readAsDataURL(f);
+      });
+      setAdModeUI();
+
+      function waitForImages() {
+        const imgs = [imgEl, logoImg, promoImg];
+        return Promise.all(imgs.map(im => new Promise(res => {
+          if (!im || (im.complete && im.naturalWidth)) return res();
+          im.addEventListener("load", res, {
+            once: true
+          });
+          im.addEventListener("error", res, {
+            once: true
+          });
+        })));
+      }
+
+      function getCardBackgroundColor() {
+        try {
+          const cs = window.getComputedStyle(card);
+          const bg = cs.backgroundColor;
+          if (bg && bg !== "rgba(0, 0, 0, 0)" && bg !== "transparent") return bg;
+        } catch (e) {}
+        return window.getComputedStyle(document.body).backgroundColor || "#061a1c";
+      }
+      // ✅ FIXED DOWNLOAD
+      document.getElementById("downloadCard").addEventListener("click", async () => {
+        const btn = downloadBtn;
+        btn.textContent = "Downloading...";
+        btn.disabled = true;
+        await waitForImages();
+        await new Promise(r => setTimeout(r, 200));
+        const bgColorForCanvas = getCardBackgroundColor();
+        const clone = card.cloneNode(true);
+        clone.style.width = "600px";
+        clone.style.position = "absolute";
+        clone.style.left = "-9999px";
+        clone.style.top = "0";
+        clone.style.transform = "none";
+        clone.style.scale = "1";
+        document.body.appendChild(clone);
+        await waitForImages();
+        html2canvas(clone, {
+          scale: 4,
+          useCORS: true,
+          allowTaint: true,
+          backgroundColor: bgColorForCanvas,
+          width: 600
+        }).then(cv => {
+          const a = document.createElement("a");
+          a.download = "news-card.jpg";
+          a.href = cv.toDataURL("image/jpeg", 1.0);
+          a.click();
+        }).finally(() => {
+          btn.textContent = "Download Done";
+          btn.disabled = false;
+          clone.remove();
+        });
+      });
+    </script>
+  </body>
+</html>
